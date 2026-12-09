@@ -14,7 +14,10 @@ pipeline {
 
         stage('Prepare Reports') {
             steps {
-                sh 'mkdir -p reports/zap'
+                sh '''
+                    mkdir -p reports/zap
+                    chmod 777 reports/zap
+                '''
             }
         }
 
