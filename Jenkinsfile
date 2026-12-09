@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -33,8 +32,8 @@ pipeline {
                               zap-baseline.py \
                               -t http://host.docker.internal:3000 \
                               -m 3 \
-                              -r "/zap/wrk/${WORKSPACE_REL}/reports/zap/zap-baseline.html" \
-                              -J "/zap/wrk/${WORKSPACE_REL}/reports/zap/zap-baseline.json"
+                              -r "${WORKSPACE_REL}/reports/zap/zap-baseline.html" \
+                              -J "${WORKSPACE_REL}/reports/zap/zap-baseline.json"
                         '''
                     )
 
