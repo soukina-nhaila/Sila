@@ -1,52 +1,51 @@
+
 version: 2
 
 updates:
-  # Frontend dependencies: Next.js, React and npm packages
+  # Frontend - npm
   - package-ecosystem: "npm"
     directory: "/frontend"
+    target-branch: "workshop3groupe12"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
-    labels:
-      - "dependencies"
-      - "frontend"
 
-  # Backend dependencies: Python and FastAPI
+  # Backend - Python pip
   - package-ecosystem: "pip"
     directory: "/backend"
+    target-branch: "workshop3groupe12"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
-    labels:
-      - "dependencies"
-      - "backend"
 
-  # Backend Docker image
-  - package-ecosystem: "docker"
-    directory: "/backend"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    labels:
-      - "dependencies"
-      - "docker"
-
-  # Frontend Docker image
+  # Docker - Frontend
   - package-ecosystem: "docker"
     directory: "/frontend"
+    target-branch: "workshop3groupe12"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
-    labels:
-      - "dependencies"
-      - "docker"
 
-  # GitHub Actions dependencies
+  # Docker - Backend
+  - package-ecosystem: "docker"
+    directory: "/backend"
+    target-branch: "workshop3groupe12"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  # GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
+    target-branch: "workshop3groupe12"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
-    labels:
-      - "dependencies"
-      - "github-actions"
+
+  # Maven - requested for the workshop
+  - package-ecosystem: "maven"
+    directory: "/"
+    target-branch: "workshop3groupe12"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

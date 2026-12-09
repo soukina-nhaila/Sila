@@ -1,0 +1,89 @@
+
+name: OWASP Dependency-Check
+
+on:
+  push:
+    branches:
+      - workshop3groupe12
+  pull_request:
+    branches:
+      - workshop3groupe12
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-check:
+    name: Scan project dependencies
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create report directories
+        run: |
+          mkdir -p reports/workshop3/ci/frontend
+          mkdir -p reports/workshop3/ci/backend
+
+      - name: Scan frontend dependencies
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: |
+          if [ -n "$NVD_API_KEY" ]; then
+            docker run --rm \
+              -v "$GITHUB_WORKSPACE:/src" \
+              -v dependency-check-data:/usr/share/dependency-check/data \
+              owasp/dependency-check:latest \
+              --project "SILA-Frontend" \
+              --nvdApiKey "$NVD_API_KEY" \
+              --scan /src/frontend \
+              --out /src/reports/workshop3/ci/frontend \
+              --format JSON
+          else
+            docker run --rm \
+              -v "$GITHUB_WORKSPACE:/src" \
+              -v dependency-check-data:/usr/share/dependency-check/data \
+              owasp/dependency-check:latest \
+              --project "SILA-Frontend" \
+              --scan /src/frontend \
+              --out /src/reports/workshop3/ci/frontend \
+              --format JSON
+          fi
+
+      - name: Scan backend dependencies
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: |
+          if [ -n "$NVD_API_KEY" ]; then
+            docker run --rm \
+              -v "$GITHUB_WORKSPACE:/src" \
+              -v dependency-check-data:/usr/share/dependency-check/data \
+              owasp/dependency-check:latest \
+              --project "SILA-Backend" \
+              --nvdApiKey "$NVD_API_KEY" \
+              --scan /src/backend/requirements.txt \
+              --out /src/reports/workshop3/ci/backend \
+              --format JSON \
+              --enableExperimental
+          else
+            docker run --rm \
+              -v "$GITHUB_WORKSPACE:/src" \
+              -v dependency-check-data:/usr/share/dependency-check/data \
+              owasp/dependency-check:latest \
+              --project "SILA-Backend" \
+              --scan /src/backend/requirements.txt \
+              --out /src/reports/workshop3/ci/backend \
+              --format JSON \
+              --enableExperimental
+          fi
+
+      - name: Upload OWASP reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OWASP-Dependency-Check-Reports
+          path: reports/workshop3/ci/
+          if-no-files-found: warn
+          retention-days: 30
