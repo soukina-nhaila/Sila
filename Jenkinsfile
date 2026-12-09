@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -27,13 +28,13 @@ pipeline {
                             WORKSPACE_REL="${WORKSPACE#/var/jenkins_home/}"
 
                             docker run --rm \
-                              -v jenkins_home:/jenkins_home \
+                              -v jenkins_home:/zap/wrk \
                               zaproxy/zap-stable \
                               zap-baseline.py \
                               -t http://host.docker.internal:3000 \
                               -m 3 \
-                              -r "/jenkins_home/${WORKSPACE_REL}/reports/zap/zap-baseline.html" \
-                              -J "/jenkins_home/${WORKSPACE_REL}/reports/zap/zap-baseline.json"
+                              -r "/zap/wrk/${WORKSPACE_REL}/reports/zap/zap-baseline.html" \
+                              -J "/zap/wrk/${WORKSPACE_REL}/reports/zap/zap-baseline.json"
                         '''
                     )
 
