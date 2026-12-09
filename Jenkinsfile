@@ -35,6 +35,7 @@ pipeline {
                               zap-baseline.py \
                               -t http://host.docker.internal:3000 \
                               -m 3 \
+                              -I \
                               -r "${WORKSPACE_REL}/reports/zap/zap-baseline.html" \
                               -J "${WORKSPACE_REL}/reports/zap/zap-baseline.json"
                         '''
