@@ -41,3 +41,5 @@ services:
 
 volumes:
   mongo_data:
+    external: true
+    name: sila-v20_mongo_data
